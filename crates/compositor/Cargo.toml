@@ -1,0 +1,14 @@
+[package]
+name = "strata-compositor"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "strata"
+path = "src/main.rs"
+
+[dependencies]
+# Phase 1 needs only the nested backend. DRM/libinput/libseat features come later.
+smithay = { workspace = true, features = ["backend_winit", "wayland_frontend", "desktop"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
